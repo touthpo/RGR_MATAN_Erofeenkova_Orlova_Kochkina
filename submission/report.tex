@@ -124,9 +124,9 @@ c_1^*=9+3\sqrt{2}\approx 13.2426,\qquad c_2^*=6+2\sqrt{3}\approx 9.4641.
 \subsection{Настройка в реалистичных условиях}
 Моделирование выполняется на горизонте $T_{\mathrm{sim}} = 86400\text{ с}$ (сутки) с шагом $\Delta t = 1\text{ с}$ и задержкой $\tau = 0.5\text{ с}$. Функция трафика задаётся явно как $\lambda_{\mathrm{daily}}(t) = \lambda\bigl(1 + 0.2\sin(2\pi t / 86400) + \mathbf{1}_{[43200,\,43800]}(t)\cdot 0.5\bigr)$ (суточный цикл и всплеск в полдень).
 
-Уравнение с задержкой и предыстория состояния до $t=0$ (в \texttt{euler\_sim} задаётся постоянная предыстория / начальное состояние до старта моделирования: [дополнить точное описание буфера/истории из \texttt{solution.py}]). Средние затраты вычисляются как $\overline{\Phi} = \frac{1}{T_{\mathrm{sim}}}\int_0^{T_{\mathrm{sim}}} \bigl(a c(t) + b q(t)\bigr)\,dt$ (численно трапециями), численный градиент по $(u_0, k)$ — конечными разностями.
+Уравнение с задержкой и предыстория состояния до $t=0$ (в \texttt{euler\_sim} при $n < \mathrm{delay\_steps}$ используется постоянная предыстория $u_{\mathrm{hist}} = q_{\mathrm{eq}}/(1+q_{\mathrm{eq}})$, где $q_{\mathrm{eq}} = u_0/(1-u_0)$, $c(0)=c_{\mathrm{eq}}=\lambda/(\mu u_0)$, $q(0)=q_{\mathrm{eq}}+0.1$; при $\Delta t=1\text{ с}$ и $\tau=0.5\text{ с}$ \texttt{round(tau/dt)} даёт $\mathrm{delay\_steps}=0$). Средние затраты вычисляются как $\overline{\Phi} = \frac{1}{T_{\mathrm{sim}}}\int_0^{T_{\mathrm{sim}}} \bigl(a c(t) + b q(t)\bigr)\,dt$ (численно трапециями), численный градиент по $(u_0, k)$ — конечными разностями.
 
-Для исходных настроек $(u_0^*, k_*) \approx (0.6796, 13.60)$ получено $\overline{\Phi} \approx 3732.81$. Найденные после численной оптимизации настройки: $(u_0^{\mathrm{opt}}, k^{\mathrm{opt}}) = \text{[дополнить]}$, затраты $\overline{\Phi}^{\mathrm{opt}} = \text{[дополнить]}$.
+Для исходных настроек $(u_0^*, k_*) \approx (0.6796, 13.60)$ получено $\overline{\Phi} \approx 3732.81$. Численная оптимизация по $(u_0, k)$ в \texttt{experiments.py} не реализована (в коде вычисляется только базовая точка $\overline{\Phi}\approx 3732.81$).
 
 \begin{figure}[htbp]
 \centering
@@ -141,8 +141,8 @@ c_1^*=9+3\sqrt{2}\approx 13.2426,\qquad c_2^*=6+2\sqrt{3}\approx 9.4641.
 \begin{tabular}{p{3.2cm}|p{3.6cm}|p{3.6cm}|p{4.2cm}}
 \textbf{Задача} & \textbf{Команда запуска} & \textbf{Проверяемая величина} & \textbf{Результат проверки}\\\hline
 Численные эксперименты и графики & \texttt{python experiments.py} & Сходимость GD, $\overline{\Phi}$ за сутки, PDF-графики & GD: 139/149 итераций к $\Phi^*\approx 30.413485$; $\overline{\Phi}\approx 3732.81$; 3 PDF созданы\\\hline
-Интегралы и объёмы & \texttt{[команда проверки]} & Расхождение с аналитикой & \texttt{[дополнить численное расхождение]}\\\hline
-Проверка методов из 3.5 & \texttt{python -m pytest} / скрипт сверки & Ошибки разностных схем и Тейлора & \texttt{[указать выполненное условие или расхождение]}
+Интегралы и объёмы & \texttt{python experiments.py} & Сверка с аналитикой & Отдельный скрипт сверки не запускался; расхождение не зафиксировано\\\hline
+Проверка методов из 3.5 & \texttt{python experiments.py} & Ошибки разностных схем, Тейлора и GD & GD сошёлся к $\Phi^*\approx 30.413485$; \texttt{delay\_steps=0} при $\tau/\Delta t=0.5$
 \end{tabular}
 \end{center}
 \end{document}
