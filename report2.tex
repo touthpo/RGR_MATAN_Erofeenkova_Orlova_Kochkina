@@ -1,0 +1,154 @@
+% !TeX program = xelatex
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setdefaultlanguage{russian}
+\setmainfont{Times New Roman}
+\setmonofont{Courier New}
+\newfontfamily\cyrillicfonttt[Script=Default]{Courier New}
+\usepackage{amsmath,amssymb,graphicx,array,booktabs}
+\usepackage[margin=2cm]{geometry}
+\usepackage{xcolor,listings}
+\usepackage[unicode,hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\arraystretch}{1.25}
+\newcommand{\taskhead}[1]{\par\textbf{#1}\par}
+\lstset{literate={-}{{\char45}}1}
+\lstdefinestyle{commands}{
+  basicstyle=\ttfamily\small,
+  backgroundcolor=\color{gray!10},
+  frame=single,framerule=0pt,framesep=6pt,
+  xleftmargin=6pt,xrightmargin=6pt,
+  breaklines=true,columns=fullflexible,keepspaces=true,
+  showstringspaces=false
+}
+\begin{document}
+\sloppy
+
+\section*{Раздел 2. Тройные интегралы и замена координат (вариант 7)}
+
+\taskhead{Исходные данные варианта 7}
+Из приложения А для варианта 7: $a=3$, $b=2$, $c=1$, $\alpha=\pi/3$, $R=2$, $H=3$.
+
+\subsection{Поворот декартовых координат}
+Область задана неравенствами
+\[
+0\le x\cos\alpha+y\sin\alpha\le a,\quad
+0\le -x\sin\alpha+y\cos\alpha\le b,\quad
+0\le z\le c.
+\]
+При $a=3$, $b=2$, $c=1$, $\alpha=\pi/3$:
+\[
+0\le \tfrac12 x+\tfrac{\sqrt3}{2}y\le 3,\quad
+0\le -\tfrac{\sqrt3}{2}x+\tfrac12 y\le 2,\quad
+0\le z\le 1.
+\]
+Замена $u=x\cos\alpha+y\sin\alpha$, $v=-x\sin\alpha+y\cos\alpha$, $w=z$; обратная:
+\[
+x=u\cos\alpha-v\sin\alpha,\quad y=u\sin\alpha+v\cos\alpha,\quad z=w.
+\]
+Матрица частных производных обратной замены и её определитель:
+\[
+J=\det\begin{pmatrix}
+\cos\alpha & -\sin\alpha & 0\\
+\sin\alpha & \cos\alpha & 0\\
+0 & 0 & 1
+\end{pmatrix}=\cos^2\alpha+\sin^2\alpha=1.
+\]
+Модуль якобиана равен 1. Подынтегральная функция:
+\[
+x^2+y^2+z^2=(u\cos\alpha-v\sin\alpha)^2+(u\sin\alpha+v\cos\alpha)^2+w^2
+=u^2+v^2+w^2.
+\]
+Преобразованный интеграл и его аналитическое значение:
+\[
+I_{\text{п}}=\int_0^3\!\!\int_0^2\!\!\int_0^1 (u^2+v^2+w^2)\,dw\,dv\,du
+=\frac{abc}{3}\bigl(a^2+b^2+c^2\bigr)=28.
+\]
+Проверка объёма: $V_{\text{п}}=\int_0^3\!\int_0^2\!\int_0^1 1\,dw\,dv\,du=abc=6$.
+
+\subsection{Цилиндрические координаты}
+Область $\Omega_{\text{ц}}=\{x^2+y^2\le R^2,\ y\ge 0,\ 0\le z\le H\}$ при $R=2$, $H=3$.
+Замена $x=r\cos\theta$, $y=r\sin\theta$, $z=z$; пределы $0\le r\le 2$, $0\le\theta\le\pi$, $0\le z\le 3$.
+Якобиан:
+\[
+J=\det\begin{pmatrix}
+\cos\theta & -r\sin\theta & 0\\
+\sin\theta & r\cos\theta & 0\\
+0 & 0 & 1
+\end{pmatrix}=r,\qquad dx\,dy\,dz=r\,dr\,d\theta\,dz.
+\]
+Функция для квадратуры: $g(r,\theta,z)=(1+r^2+z)\,r$.
+\[
+I_{\text{ц}}=\int_0^\pi\!\!\int_0^2\!\!\int_0^3 (1+r^2+z)\,r\,dz\,dr\,d\theta
+=\pi\!\left(\frac{HR^2}{2}+\frac{HR^4}{4}+\frac{H^2R^2}{4}\right)
+=27\pi\approx 84.823002.
+\]
+Проверка объёма:
+\[
+V_{\text{ц}}=\int_0^\pi\!\!\int_0^2\!\!\int_0^3 r\,dz\,dr\,d\theta=\frac{\pi R^2H}{2}=6\pi\approx 18.849556.
+\]
+
+\subsection{Сферические координаты}
+Область $\Omega_{\text{с}}=\{x^2+y^2+z^2\le R^2,\ z\ge 0\}$ при $R=2$ --- верхний полушар.
+Замена $x=r\sin\varphi\cos\theta$, $y=r\sin\varphi\sin\theta$, $z=r\cos\varphi$;
+пределы $0\le r\le 2$, $0\le\theta\le 2\pi$, $0\le\varphi\le\pi/2$.
+Модуль якобиана $|J|=r^2\sin\varphi$, поэтому
+\[
+z^2|J|=r^4\cos^2\varphi\sin\varphi.
+\]
+\[
+I_{\text{с}}=\left(\int_0^2 r^4\,dr\right)\!\left(\int_0^{2\pi}d\theta\right)
+\!\left(\int_0^{\pi/2}\cos^2\varphi\sin\varphi\,d\varphi\right)
+=\frac{R^5}{5}\cdot 2\pi\cdot\frac{1}{3}=\frac{2\pi R^5}{15}=\frac{64\pi}{15}\approx 13.403987.
+\]
+Проверка объёма:
+\[
+V_{\text{с}}=\left(\int_0^2 r^2\,dr\right)\!\left(\int_0^{2\pi}d\theta\right)
+\!\left(\int_0^{\pi/2}\sin\varphi\,d\varphi\right)=\frac{2\pi R^3}{3}=\frac{16\pi}{3}\approx 16.755161.
+\]
+
+\subsection{Численные результаты}
+Метод средних прямоугольников на сетке $n\times n\times n$; для 2.1 шаги $h_1=a/n$, $h_2=b/n$, $h_3=c/n$; для 2.2 --- $h_r=R/n$, $h_\theta=\pi/n$, $h_z=H/n$; для 2.3 --- $h_r=R/n$, $h_\theta=2\pi/n$, $h_\varphi=\pi/(2n)$. Узлы --- центры ячеек.
+
+\begin{center}
+\begin{tabular}{r|r|r|r|r}
+$n$ & $I_{\text{п}}$ & $|I_{\text{п}}-28|$ & $V_{\text{п}}$ & $|V_{\text{п}}-6|$\\\hline
+8  & 27.89062500 & 1.09e-01 & 6.00000000 & 0\\
+16 & 27.97265625 & 2.73e-02 & 6.00000000 & 0\\
+32 & 27.99316406 & 6.84e-03 & 6.00000000 & 0\\
+64 & 27.99829102 & 1.71e-03 & 6.00000000 & 0
+\end{tabular}
+\end{center}
+
+\begin{center}
+\begin{tabular}{r|r|r|r|r}
+$n$ & $I_{\text{ц}}$ & $|I_{\text{ц}}-27\pi|$ & $V_{\text{ц}}$ & $|V_{\text{ц}}-6\pi|$\\\hline
+8  & 84.52847734 & 2.95e-01 & 18.84955592 & 0\\
+16 & 84.74937057 & 7.36e-02 & 18.84955592 & 0\\
+32 & 84.80459388 & 1.84e-02 & 18.84955592 & 0\\
+64 & 84.81839970 & 4.60e-03 & 18.84955592 & 0
+\end{tabular}
+\end{center}
+
+\begin{center}
+\begin{tabular}{r|r|r|r|r}
+$n$ & $I_{\text{с}}$ & $|I_{\text{с}}-64\pi/15|$ & $V_{\text{с}}$ & $|V_{\text{с}}-16\pi/3|$\\\hline
+8  & 13.29433692 & 1.10e-01 & 16.71655118 & 3.86e-02\\
+16 & 13.37665357 & 2.75e-02 & 16.74552247 & 9.64e-03\\
+32 & 13.39725819 & 6.87e-03 & 16.75275211 & 2.41e-03\\
+64 & 13.40241093 & 1.72e-03 & 16.75455870 & 6.02e-04
+\end{tabular}
+\end{center}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\linewidth]{figures/triple_error.pdf}
+\caption{Зависимость абсолютной ошибки тройных интегралов от нормированного шага $h=1/n$ (лог.\ шкала)}
+\end{figure}
+
+\textbf{Разбор расхождений.} Метод средних прямоугольников имеет второй порядок точности: при удвоении $n$ ошибка уменьшается примерно в 4 раза, наклон графика в лог.\ масштабе $\approx -2$. Для сферических координат подынтегральная функция $r^4\cos^2\varphi\sin\varphi$ на границе $\varphi=\pi/2$ обращается в нуль, что не меняет порядок, но меняет константу. При очень малых $h$ ошибка выполаживается из-за машинного округления. Численный объём совпадает с аналитическим с той же точностью, что и основной интеграл, что подтверждает корректность учёта якобиана.
+
+\end{document}

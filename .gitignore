@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]
@@ -222,3 +223,12 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 .venv/
+=======
+.venv/
+__pycache__/
+*.pyc
+*.aux
+*.log
+*.out
+*.toc
+>>>>>>> 6a1f272 (Раздел 2: тройные интегралы)
