@@ -1,0 +1,13 @@
+\begin{table}[H]\centering\footnotesize
+\caption{Проверка реализации}\label{tab:checks}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.9cm} >{\raggedright\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}\toprule
+Задача & Команда запуска & Проверяемая величина & Результат проверки \\ \midrule
+Пример из условия ($a=b=1$) & \texttt{python experiments1.py} & 6 значений $I_n$ при малых $n$ против ручных дробей & макс. расхождение $0$ \\
+Площадь прямоугольника & \texttt{python experiments1.py} & $f\equiv1$, $n=64$, эталон $ab=6$ & $\Delta_{\text{ср}}=0$, $\Delta_{\text{тр}}=0$ \\
+Площадь треугольника (учёт якобиана) & \texttt{python experiments1.py} & $g=|J|$, $n=64$, эталон $ab/2=3$ & $\Delta_{\text{ср}}=0$, $\Delta_{\text{тр}}=0$ \\
+Формулы погрешности $C/n^2$ & \texttt{python experiments1.py} & $I_n-I$ из кода против аналитической формулы, все $n$ и оба интеграла & макс. относительное расхождение $0$ \\
+Порядок сходимости & \texttt{python experiments1.py} & $\Delta_{n/2}/\Delta_n$ при удвоении $n$ (16 значений) & от $4.000000$ до $4.000000$ (ожидается 4) \\
+Экстраполяция Ричардсона, $I_1$ & \texttt{python experiments1.py} & $(4I_{64}-I_{32})/3$ против аналитического значения & $\Delta_{\text{ср}}=0$, $\Delta_{\text{тр}}=0$ \\
+Экстраполяция Ричардсона, $I_2$ & \texttt{python experiments1.py} & $(4I_{64}-I_{32})/3$ против аналитического значения & $\Delta_{\text{ср}}=0$, $\Delta_{\text{тр}}=0$ \\
+Якобиан замены & \texttt{python experiments1.py} & $\det\partial(x,y)/\partial(\xi,\eta)$ в 3 точках против $ab(1-\xi)$ & макс. расхождение $0$ \\
+\bottomrule\end{tabularx}\end{table}
